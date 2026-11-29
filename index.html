@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Audrey Tetteh">
+<meta property="og:description" content="Biomedical engineer and healthcare data analyst: SQL, Power BI, Tableau and Excel case studies, clinical research and maternal-health engineering.">
+<meta property="og:url" content="https://audreytet.github.io/">
+<meta name="twitter:card" content="summary">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>Audrey Tetteh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio of Audrey Tetteh, biomedical engineer and healthcare data analyst: SQL, Power BI, Tableau and Excel case studies, clinical research and maternal-health engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a clinical case file. An ECG-paper strip under the hero, then case studies written up like chart entries (client, n =, findings, action), engineering work, and a dated timeline. */
+:root {
+  --paper: #F5F6F8;
+  --surface: #FFFFFF;
+  --frame: #FFFFFF;
+  --ink: #17212B;
+  --ink-2: #4B5664;
+  --ink-3: #6F7A88;
+  --line: #DCE1E7;
+  --chip: #ECEFF3;
+  --accent: #B0233D;
+  --accent-soft: #F9E7EA;
+  --grid-fine: rgba(190, 58, 82, 0.10);
+  --grid-bold: rgba(190, 58, 82, 0.24);
+  --trace: #17212B;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step-xs: 0.75rem;
+  --step-sm: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 3.4vw, 2.375rem);
+  --step-4: clamp(2.75rem, 7vw, 4.75rem);
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F151C;
+    --surface: #151D26;
+    --frame: #E9EDF2;
+    --ink: #E7EBF0;
+    --ink-2: #A6B1BE;
+    --ink-3: #8390A0;
+    --line: #26313D;
+    --chip: #1D2631;
+    --accent: #FF8296;
+    --accent-soft: rgba(255, 130, 150, 0.12);
+    --grid-fine: rgba(255, 130, 150, 0.07);
+    --grid-bold: rgba(255, 130, 150, 0.17);
+    --trace: #E7EBF0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0F151C;
+  --surface: #151D26;
+  --frame: #E9EDF2;
+  --ink: #E7EBF0;
+  --ink-2: #A6B1BE;
+  --ink-3: #8390A0;
+  --line: #26313D;
+  --chip: #1D2631;
+  --accent: #FF8296;
+  --accent-soft: rgba(255, 130, 150, 0.12);
+  --grid-fine: rgba(255, 130, 150, 0.07);
+  --grid-bold: rgba(255, 130, 150, 0.17);
+  --trace: #E7EBF0;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--paper);
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Header */
+.site-head {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 9;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-head .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 56px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: var(--step-xs);
+  font-weight: 500;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+.site-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+.site-nav::-webkit-scrollbar { display: none; }
+.site-nav a {
+  font-size: var(--step-sm);
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.site-nav a:hover { color: var(--ink); background: var(--chip); }
+@media (max-width: 560px) { .brand-name { display: none; } }
+
+/* Hero */
+.hero .wrap {
+  display: grid;
+  gap: 40px;
+  padding-block: 64px 44px;
+}
+@media (min-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+}
+.hero-copy { display: grid; gap: 20px; min-width: 0; }
+.hero h1 {
+  font-size: var(--step-4);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.lede { font-size: var(--step-1); color: var(--ink-2); max-width: 60ch; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: var(--step-sm);
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.btn:hover { border-color: var(--ink-3); }
+.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+.facts { margin: 0; border-top: 1px solid var(--line); min-width: 0; }
+.facts div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--step-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-top: 3px;
+}
+.facts dd { margin: 0; font-weight: 500; }
+
+/* ECG strip: 1 small square = 1 mm (8px), 1 large square = 5 mm (40px) */
+.strip {
+  position: relative;
+  height: 200px;
+  border-block: 1px solid var(--line);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid-bold) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-bold) 1px, transparent 1px),
+    linear-gradient(var(--grid-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  overflow: hidden;
+}
+.strip canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.strip-labels {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: var(--step-xs);
+  color: var(--accent);
+  pointer-events: none;
+}
+.strip-labels .hr { margin-left: auto; }
+
+/* Sections */
+.section .wrap { padding-block: 80px; }
+.section + .section .wrap { border-top: 1px solid var(--line); }
+.section-head { display: grid; gap: 12px; max-width: 68ch; }
+.section-head h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.015em; }
+.section-intro { color: var(--ink-2); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.chip-btn {
+  font: 500 var(--step-sm)/1 var(--font-body);
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip-btn:hover { border-color: var(--ink-3); }
+.chip-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.filter-count {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: var(--step-xs);
+  color: var(--ink-3);
+}
+
+/* Featured case studies */
+.cases { margin-top: 8px; }
+.case {
+  display: grid;
+  gap: 28px;
+  padding-block: 44px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 940px) {
+  .case { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 52px; align-items: start; }
+}
+.case-text { display: grid; gap: 16px; min-width: 0; align-content: start; }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  font-family: var(--font-mono);
+  font-size: var(--step-xs);
+  color: var(--ink-3);
+}
+.meta span + span::before { content: "·"; padding-inline: 8px; color: var(--line); }
+.meta .team { color: var(--accent); }
+.case h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.01em; }
+.case-text > p { color: var(--ink-2); }
+.findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.findings li {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.findings b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--step-1);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.action {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: var(--step-sm);
+  color: var(--ink);
+}
+.action span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--step-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.case-fig { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.frame {
+  background: var(--frame);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+}
+.frame img { display: block; width: 100%; height: auto; border-radius: 4px; }
+figcaption { font-family: var(--font-mono); font-size: var(--step-xs); color: var(--ink-3); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span {
+  font-family: var(--font-mono);
+  font-size: var(--step-xs);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink-2);
+}
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--step-sm); }
+.links a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.links a:hover { border-bottom-width: 2px; }
+.links .muted { color: var(--ink-3); }
+
+/* Project cards */
+.more-head {
+  margin-top: 56px;
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+.cards {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 760px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.card h4 { margin: 0; font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.stat {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding-block: 12px;
+  border-block: 1px dashed var(--line);
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat-cap { font-size: var(--step-sm); color: var(--ink-2); }
+.card > p { color: var(--ink-2); font-size: 0.9375rem; }
+.card .links { margin-top: auto; padding-top: 4px; }
+
+/* Engineering */
+.eng-feature {
+  margin-top: 36px;
+  display: grid;
+  gap: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+@media (min-width: 900px) { .eng-feature { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 44px; } }
+.eng-feature h3 { font-size: var(--step-2); font-weight: 700; margin-top: 8px; }
+.eng-feature-copy { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.eng-feature-copy > p { color: var(--ink-2); }
+.spec { margin: 0; display: grid; align-content: start; min-width: 0; }
+.spec div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; padding-block: 11px; border-top: 1px solid var(--line); }
+.spec div:last-child { border-bottom: 1px solid var(--line); }
+.spec dt { font-family: var(--font-mono); font-size: var(--step-xs); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; padding-top: 3px; }
+.spec dd { margin: 0; font-size: var(--step-sm); }
+
+.rows { list-style: none; margin: 28px 0 0; padding: 0; }
+.row {
+  display: grid;
+  gap: 6px;
+  padding-block: 22px;
+  border-top: 1px solid var(--line);
+}
+.row:last-child { border-bottom: 1px solid var(--line); }
+@media (min-width: 800px) {
+  .row { grid-template-columns: 11rem minmax(0, 1fr) 14rem; gap: 28px; align-items: baseline; }
+}
+.row-when { font-family: var(--font-mono); font-size: var(--step-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.row-main { display: grid; gap: 6px; min-width: 0; }
+.row-main h3 { font-size: var(--step-1); font-weight: 700; }
+.row-main p { color: var(--ink-2); font-size: 0.9375rem; max-width: 66ch; }
+.row .tags { align-self: start; }
+
+/* Timeline */
+.timeline-group { margin-top: 36px; }
+.timeline-group h3 {
+  font-family: var(--font-mono);
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.timeline { list-style: none; margin: 12px 0 0; padding: 0; }
+.tl { display: grid; gap: 6px; padding-block: 20px; border-top: 1px solid var(--line); }
+.tl:last-child { border-bottom: 1px solid var(--line); }
+@media (min-width: 800px) { .tl { grid-template-columns: 11rem minmax(0, 1fr); gap: 28px; } }
+.tl-when { font-family: var(--font-mono); font-size: var(--step-xs); color: var(--ink-3); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.tl-body { display: grid; gap: 6px; min-width: 0; }
+.tl-role { font-weight: 600; font-size: var(--step-1); line-height: 1.3; }
+.tl-org { color: var(--ink-3); font-weight: 400; }
+.tl-body ul { margin: 2px 0 0; padding-left: 1.1em; color: var(--ink-2); font-size: 0.9375rem; display: grid; gap: 4px; max-width: 72ch; }
+.tl-body > p { color: var(--ink-2); font-size: 0.9375rem; max-width: 72ch; }
+
+/* Toolkit */
+.kit { display: grid; gap: 28px 40px; margin-top: 36px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .kit { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kit-group { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.kit-group h3 { font-size: var(--step-0); font-weight: 700; font-family: var(--font-body); }
+.kit-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kit-group li {
+  font-size: var(--step-sm);
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.creds { margin-top: 44px; display: grid; gap: 28px 40px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 800px) { .creds { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.creds ul { margin: 10px 0 0; padding-left: 1.1em; color: var(--ink-2); display: grid; gap: 4px; font-size: 0.9375rem; }
+
+/* Contact */
+.contact { background: var(--ink); color: var(--paper); }
+.contact .wrap { padding-block: 80px; display: grid; gap: 28px; }
+@media (min-width: 900px) { .contact .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: end; } }
+.contact .eyebrow { color: var(--accent); }
+.contact h2 { font-size: var(--step-3); font-weight: 700; margin-top: 10px; }
+.contact-copy p { margin-top: 14px; max-width: 52ch; opacity: 0.85; }
+.reach { margin: 0; display: grid; min-width: 0; }
+.reach div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding-block: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+}
+.reach dt { font-family: var(--font-mono); font-size: var(--step-xs); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+.reach dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.reach a { text-decoration: none; border-bottom: 1px solid currentColor; }
+.copy-btn {
+  font: 500 var(--step-xs)/1 var(--font-mono);
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.copy-btn:hover { background: color-mix(in srgb, var(--paper) 12%, transparent); }
+
+.site-foot .wrap {
+  padding-block: 28px 40px;
+  display: grid;
+  gap: 8px;
+  font-size: var(--step-xs);
+  font-family: var(--font-mono);
+  color: var(--ink-3);
+}
+.site-foot p { max-width: 90ch; }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Audrey Tetteh, back to top"><span class="brand-mark">AT</span><span class="brand-name">Audrey Tetteh</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#work">Analytics</a>
+      <a href="#engineering">Engineering</a>
+      <a href="#experience">Experience</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Biomedical engineer · Healthcare data analyst</p>
+        <h1 id="hero-title">Audrey Tetteh</h1>
+        <p class="lede">I turn clinical and operational data into decisions that health teams can act on. I bring <strong>an MS in Biomedical Engineering from Georgia Tech</strong>, <strong>two years running Phase I clinical trials</strong>, and a body of healthcare analytics work in SQL, Power BI, Tableau, Python and Excel.</p>
+        <p class="lede">I grew up in Ghana and keep coming back to mothers and newborns: a low-cost neonatal feeding pump, a postpartum depression screening app, and now a maternal-health wearable.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#work">See the case studies</a>
+          <a class="btn" href="https://github.com/audreytet" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/audreytetteh" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Now</dt><dd>Clinical Conduct Officer, Celerion</dd></div>
+        <div><dt>Analytics</dt><dd>11 healthcare case studies, 10Alytics</dd></div>
+        <div><dt>Advising</dt><dd>Technical Advisor, Miryam Maternity</dd></div>
+        <div><dt>Education</dt><dd>MS BME, Georgia Tech · BSc BME, University of Ghana</dd></div>
+        <div><dt>Focus</dt><dd>Hospital operations, telehealth, maternal health</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <canvas id="ecg"></canvas>
+    <div class="wrap strip-labels"><span>Lead II</span><span>25 mm/s</span><span>10 mm/mV</span><span class="hr">HR 70</span></div>
+  </div>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Healthcare analytics</p>
+        <h2 id="work-title">Case studies</h2>
+        <p class="section-intro">Each project starts from a question a hospital, payer or health-tech company needs answered, and ends with findings and recommendations for the people who run the service. Most come from the 10Alytics Health Tech Analytics program and use synthetic or public data.</p>
+      </header>
+
+      <div class="filters" role="group" aria-label="Filter projects by tool">
+        <button type="button" class="chip-btn" id="f-all" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip-btn" id="f-sql" data-filter="sql" aria-pressed="false">SQL</button>
+        <button type="button" class="chip-btn" id="f-powerbi" data-filter="powerbi" aria-pressed="false">Power BI</button>
+        <button type="button" class="chip-btn" id="f-tableau" data-filter="tableau" aria-pressed="false">Tableau</button>
+        <button type="button" class="chip-btn" id="f-excel" data-filter="excel" aria-pressed="false">Excel</button>
+        <button type="button" class="chip-btn" id="f-python" data-filter="python" aria-pressed="false">Python &amp; web</button>
+      </div>
+      <p class="filter-count" id="filter-count" aria-live="polite">Showing all 11 projects</p>
+
+      <div class="cases">
+        <article class="case" data-tools="tableau excel" id="vitalink">
+          <div class="case-text">
+            <p class="meta"><span>VitalLink Telehealth</span><span>n = 10,500 alerts</span><span>Jan 2026</span></p>
+            <h3>Why critical alerts wait 7.7 hours</h3>
+            <p>A remote patient monitoring company was getting complaints about slow responses to critical alerts. Leadership blamed alarm fatigue and ageing devices. I modelled 10,500 alerts, 5,000 patients, 12 clinicians and 40 devices as a star schema in Tableau and built a three-page dashboard for the clinical operations board.</p>
+            <ul class="findings">
+              <li><b>80.2%</b><span>of alerts breach the 2-hour SLA, including 45.8% of critical alerts. All four hubs sit between 79.7% and 80.8%, so the delay is structural, not local.</span></li>
+              <li><b>~50%</b><span>of alerts are actionable at every battery level and on both Bluetooth and cellular. Old devices are not driving the load, so replacing the fleet would not fix it.</span></li>
+            </ul>
+            <p class="action"><span>Recommendation</span>Route alerts by severity into a priority queue with a 2-hour countdown and automatic escalation, and clear the 729 late critical alerts first.</p>
+            <div class="tags"><span>Tableau</span><span>Excel</span><span>Star schema</span><span>Calculated fields</span></div>
+            <p class="links"><a href="https://audreytet.github.io/vitalink/" target="_blank" rel="noopener">Project page ↗</a><a href="https://github.com/audreytet/vitalink" target="_blank" rel="noopener">GitHub repo ↗</a></p>
+          </div>
+          <figure class="case-fig">
+            <div class="frame"><img src="assets/vitalink-clinician-efficiency.png" alt="Tableau dashboard page showing an 80.2% SLA breach rate, average response time of about 7.7 hours at every hub against a 2-hour target, clinician alert load, and device health by battery band." loading="lazy"></div>
+            <figcaption>Clinician Efficiency &amp; Device Health page, Tableau</figcaption>
+          </figure>
+        </article>
+
+        <article class="case" data-tools="powerbi excel" id="claims">
+          <div class="case-text">
+            <p class="meta"><span>HCA Healthcare reference case</span><span>n = 1,200 claims</span><span>2025</span><span class="team">Team project</span></p>
+            <h3>One in five claims denied, and most of it preventable</h3>
+            <p>A hospital in the HCA network had recurring insurance denials that delayed cash and created rework. We reconciled five linked datasets in Excel with 37 data-quality checks and 22 reconciliation tests, modelled them as a star schema in Power BI with 38 DAX measures, and built a seven-page dashboard for revenue-cycle leaders.</p>
+            <ul class="findings">
+              <li><b>20.4%</b><span>initial denial rate: $1.09M denied out of $6.1M billed.</span></li>
+              <li><b>82%</b><span>of denied value was administratively preventable. Front-end errors in authorization, eligibility and member details drove 49% of denied dollars.</span></li>
+              <li><b>$646K</b><span>still unresolved, 86% of it more than 90 days old, even though completed appeals win 68% of the time.</span></li>
+            </ul>
+            <p class="action"><span>Recommendation</span>Automate real-time eligibility and prior-authorization checks, work the aged backlog by value and age, and escalate with the two worst payers. Target: denial rate under 10%.</p>
+            <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span></div>
+            <p class="links"><span class="muted">Deck and dashboard available on request</span></p>
+          </div>
+          <figure class="case-fig">
+            <div class="frame"><img src="assets/hca-claims-denials-dashboard.png" alt="Power BI claim denials dashboard with KPI cards, a Pareto chart of denial reasons, denied value by reason and outcome, open denied value by age, denial rate by department, monthly denial rate against a 10% target, and recovery speed by payer." loading="lazy"></div>
+            <figcaption>Claims Denial Overview page, Power BI</figcaption>
+          </figure>
+        </article>
+
+        <article class="case" data-tools="sql" id="readmissions">
+          <div class="case-text">
+            <p class="meta"><span>Cleveland Clinic case study</span><span>n = 8,629 index stays</span><span>2023–2025</span></p>
+            <h3>Follow-up care arrives after patients come back</h3>
+            <p>I built the whole analysis in PostgreSQL: staging seven linked tables from raw CSVs, then profiling, cleaning, validation, KPI and root-cause scripts that run end to end. My readmission derivation agrees with the source flag on 99.35% of stays.</p>
+            <ul class="findings">
+              <li><b>8.18%</b><span>unplanned 30-day readmission rate: 706 readmissions from 8,629 eligible stays.</span></li>
+              <li><b>Day 16</b><span>is when half of readmissions have happened, but the first follow-up is typically booked for day 22. 71% of readmitted patients came back before any follow-up.</span></li>
+              <li><b>5.6%</b><span>of patients complete a follow-up visit within 7 days, and 43% of booked appointments never happen.</span></li>
+            </ul>
+            <p class="action"><span>Recommendation</span>Move the first follow-up into the first week after discharge and close the loop on no-shows, before targeting any single diagnosis or department.</p>
+            <div class="tags"><span>PostgreSQL</span><span>CTEs</span><span>Window functions</span><span>Data validation</span></div>
+            <p class="links"><span class="muted">SQL scripts and report available on request</span></p>
+          </div>
+          <figure class="case-fig">
+            <div class="frame"><img src="assets/readmission-followup-timing.png" alt="Line chart of cumulative unplanned readmissions against completed follow-up visits by days after discharge. By day 7, 22% of readmissions have happened but only 12% of visits are done; by day 14, 45% versus 28%." loading="lazy"></div>
+            <figcaption>Cumulative readmissions vs completed follow-up visits, days after discharge</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <h3 class="more-head" id="more-head">More projects</h3>
+      <div class="cards">
+        <article class="card" data-tools="sql">
+          <div class="tags"><span>PostgreSQL</span></div>
+          <h4>Skin cancer risk intelligence</h4>
+          <p class="meta"><span>Dermalife Oncology &amp; Research Institute</span><span>1,088 patients</span></p>
+          <div class="stat"><span class="stat-num">82%</span><span class="stat-cap">malignancy rate when patients both smoke and drink, over three times the rate for neither</span></div>
+          <p>SQL across demographic, lesion, environmental and lifestyle risk. Lesion size triages well (melanoma averages 14.1 mm), and malignant cases peak at ages 50 to 59. I flagged the sanitation signal as likely confounded by age before anyone acts on it.</p>
+          <p class="links"><span class="muted">Queries and deck available on request</span></p>
+        </article>
+
+        <article class="card" data-tools="dashboard">
+          <div class="tags"><span>Dashboard design</span><span>Capacity planning</span></div>
+          <h4>Bed demand and staffing alignment</h4>
+          <p class="meta"><span>Horizon Health Network</span><span>37 hospitals</span><span>199,989 admissions</span></p>
+          <div class="stat"><span class="stat-num">46.7%</span><span class="stat-cap">of ward-days met the safe staffing ratio, while staffed beds ran 86.3% full</span></div>
+          <p>Two linked dashboards on admissions, bed inventory and staffing across 222 wards from 2024 to 2025. Nurses show the largest planned-versus-actual gap, and weekend staffing coverage drops to about 81%.</p>
+          <p class="links"><span class="muted">Dashboard available on request</span></p>
+        </article>
+
+        <article class="card" data-tools="powerbi">
+          <div class="tags"><span>Power BI</span><span>DAX</span><span>Star schema</span></div>
+          <h4>Global HIV trends and treatment effectiveness</h4>
+          <p class="meta"><span>WHO data</span><span>150 countries</span><span>2000–2024</span></p>
+          <div class="stat"><span class="stat-num">−59%</span><span class="stat-cap">new HIV infections since 2000, from 2.40M to 0.98M a year, now plateauing</span></div>
+          <p>A 9,763-row fact table with DAX measures for death rate, survival and PLHIV-weighted ART coverage. Higher ART coverage tracks lower mortality (r ≈ −0.48 across 108 countries), and I ranked the high-burden, low-coverage countries to fund first.</p>
+          <p class="links"><a href="https://audreytet.github.io/Hivproject/" target="_blank" rel="noopener">Project page ↗</a><a href="https://github.com/audreytet/Hivproject" target="_blank" rel="noopener">GitHub repo ↗</a></p>
+        </article>
+
+        <article class="card" data-tools="excel python">
+          <div class="tags"><span>Excel</span><span>Python</span><span>Chart.js</span></div>
+          <h4>Emergency room performance</h4>
+          <p class="meta"><span>PrimeHealth Medical Center, New York</span><span>9,216 ER visits</span></p>
+          <div class="stat"><span class="stat-num">63%</span><span class="stat-cap">of patients had delayed waits, with an average wait of 42.7 minutes</span></div>
+          <p>An Excel workbook with 12 summary tables and a web dashboard with an hour-by-day traffic heatmap. The night shift carries 5,000 of the visits, and Saturday just after midnight is the busiest slot of the week.</p>
+          <p class="links"><a href="https://audreytet.github.io/primehealth-er-dashboard/" target="_blank" rel="noopener">Live dashboard ↗</a><a href="https://github.com/audreytet/primehealth-er-dashboard" target="_blank" rel="noopener">GitHub repo ↗</a></p>
+        </article>
+
+        <article class="card" data-tools="excel python">
+          <div class="tags"><span>Excel</span><span>Data cleaning</span><span>Chart.js</span></div>
+          <h4>Patient and revenue dashboard</h4>
+          <p class="meta"><span>Crestview Medical Centre, London</span><span>2,000 visits</span></p>
+          <div class="stat"><span class="stat-num">2,000</span><span class="stat-cap">messy visit records cleaned and segmented by patient value</span></div>
+          <p>Removed duplicates, standardised departments, diagnoses and dates, and rebuilt cost and net revenue fields in Excel. The interactive dashboard has filters, a searchable patient table and CSV upload. Cardiology and Respiratory lead revenue; pending payments are the main leakage risk.</p>
+          <p class="links"><a href="https://audreytet.github.io/crestview-medical-dashboard/" target="_blank" rel="noopener">Live dashboard ↗</a><a href="https://github.com/audreytet/crestview-medical-dashboard" target="_blank" rel="noopener">GitHub repo ↗</a></p>
+        </article>
+
+        <article class="card" data-tools="excel python">
+          <div class="tags"><span>Excel</span><span>Pivot tables</span><span>Python</span></div>
+          <h4>Treatment outcomes capstone</h4>
+          <p class="meta"><span>Green Valley Medical Center</span><span>400 patients</span></p>
+          <div class="stat"><span class="stat-num">4×</span><span class="stat-cap">the cost of observation for surgery, the treatment with the best recovery score (76.8 of 100)</span></div>
+          <p>Eight summary tables, seven charts and a written insight report. Cardiology has the lowest recovery (72.9) and outcomes vary widely by physician, so I recommended risk-adjusted scorecards and early-intervention triggers.</p>
+          <p class="links"><a href="https://audreytet.github.io/greenvalley-medical-dashboard/" target="_blank" rel="noopener">Live dashboard ↗</a><a href="https://github.com/audreytet/greenvalley-medical-dashboard" target="_blank" rel="noopener">GitHub repo ↗</a></p>
+        </article>
+
+        <article class="card" data-tools="tableau">
+          <div class="tags"><span>Tableau</span><span>Data modelling</span></div>
+          <h4>Cost and utilization data model</h4>
+          <p class="meta"><span>CareLink Health Alliance</span><span>5 linked tables</span></p>
+          <div class="stat"><span class="stat-num">8</span><span class="stat-cap">KPI measures for encounter cost, payer coverage and out-of-pocket spend</span></div>
+          <p>A Tableau build guide covering the data model, every calculated field, a three-page dashboard and a validation checklist. Using relationships instead of joins stops the many-row procedures table from double-counting encounter costs.</p>
+          <p class="links"><span class="muted">Build guide available on request</span></p>
+        </article>
+
+        <article class="card" data-tools="powerbi">
+          <div class="tags"><span>Power BI</span><span>World Bank API</span></div>
+          <h4>Maternal mortality risk for SDG 3</h4>
+          <p class="meta"><span>10Alytics Global Hackathon</span><span>2026</span></p>
+          <div class="stat"><span class="stat-num">SDG 3</span><span class="stat-cap">Good health and well-being: where maternal mortality risk is highest</span></div>
+          <p>A hackathon project that pulls country health indicators from the World Bank API into a Power BI dashboard to compare maternal mortality risk and point health spending where it is needed most.</p>
+          <p class="links"><span class="muted">Hackathon deck available on request</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="engineering" aria-labelledby="eng-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Biomedical engineering &amp; research</p>
+        <h2 id="eng-title">Devices, apps and research</h2>
+        <p class="section-intro">Before analytics, I built things for patients. Most of this work centres on mothers and newborns, especially where resources are limited.</p>
+      </header>
+
+      <article class="eng-feature">
+        <div class="eng-feature-copy">
+          <p class="eyebrow">Technical Advisor · 2026 to present</p>
+          <h3>Miryam maternal-health wearable</h3>
+          <p>Miryam Maternity is building a device-enabled platform that combines physiological monitoring and AI to identify risk earlier for Black mothers. I designed the device system architecture, produced the full architecture diagram, and wrote the master technical specification for both engineers and non-technical readers.</p>
+          <p>I also advise leadership and investor materials on wrist-worn blood pressure accuracy, Software as a Medical Device regulatory positioning, and transparency about AI training data.</p>
+        </div>
+        <dl class="spec">
+          <div><dt>Processors</dt><dd>nRF5340, STM32L5, ESP32-C3</dd></div>
+          <div><dt>Firmware</dt><dd>Zephyr RTOS</dd></div>
+          <div><dt>Deliverables</dt><dd>System architecture, master technical specification</dd></div>
+          <div><dt>Advising on</dt><dd>BP accuracy, SaMD positioning, AI data transparency</dd></div>
+        </dl>
+      </article>
+
+      <ul class="rows">
+        <li class="row">
+          <span class="row-when">2023 · Georgia Tech</span>
+          <div class="row-main">
+            <h3>PostPal, postpartum depression screening app</h3>
+            <p>Built with PEACE for Moms and the Georgia Department of Public Health. Mothers take the 10-question Edinburgh Postnatal Depression Scale with automatic risk scoring, book a provider, join a peer community and reach crisis lines in one tap across 24 screens. New features lifted user engagement 20%.</p>
+            <p class="links"><a href="https://audreytet.github.io/postpartumpal/" target="_blank" rel="noopener">Project page ↗</a><a href="https://github.com/audreytet/postpartumpal" target="_blank" rel="noopener">GitHub repo ↗</a></p>
+          </div>
+          <div class="tags"><span>MIT App Inventor</span><span>Figma</span><span>React</span></div>
+        </li>
+        <li class="row">
+          <span class="row-when">2023 · Georgia Tech</span>
+          <div class="row-main">
+            <h3>Spatial transcriptomics clustering</h3>
+            <p>Applied Louvain and K-means clustering that combines spatial position with gene expression to improve cell-type classification.</p>
+          </div>
+          <div class="tags"><span>Python</span><span>Clustering</span></div>
+        </li>
+        <li class="row">
+          <span class="row-when">2022 · Georgia Tech</span>
+          <div class="row-main">
+            <h3>MRI spin-echo sequence</h3>
+            <p>Wrote MATLAB scripts to generate and analyse spin-echo images, improving reconstruction quality 15%.</p>
+          </div>
+          <div class="tags"><span>MATLAB</span><span>Medical imaging</span></div>
+        </li>
+        <li class="row">
+          <span class="row-when">MS coursework · Georgia Tech</span>
+          <div class="row-main">
+            <h3>Surgical assistive robot arm and WGM gas sensor</h3>
+            <p>A self-positioning surgical arm with four degrees of freedom to reduce operator fatigue, and a whispering-gallery-mode spherical resonator for toxic gas sensing, modelled in COMSOL with porous silica coatings.</p>
+          </div>
+          <div class="tags"><span>Robotics</span><span>COMSOL</span><span>CAD</span></div>
+        </li>
+        <li class="row">
+          <span class="row-when">2020–2021 · University of Ghana</span>
+          <div class="row-main">
+            <h3>Low-cost neonatal feeding pump</h3>
+            <p>An automated feeding system for premature infants in low- and middle-income countries, built on Arduino with IR sensing. It delivered feeds with 95% accuracy, and real-time fault monitoring cut faults 30%.</p>
+          </div>
+          <div class="tags"><span>Arduino</span><span>Embedded</span><span>Medical devices</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Experience &amp; education</p>
+        <h2 id="exp-title">Where I've worked</h2>
+      </header>
+
+      <div class="timeline-group">
+        <h3>Work</h3>
+        <ol class="timeline">
+          <li class="tl">
+            <span class="tl-when">2026 – present</span>
+            <div class="tl-body">
+              <p class="tl-role">Healthcare Data Analyst <span class="tl-org">· 10Alytics · Remote</span></p>
+              <p>Project consultant in the Health Tech Analytics program. Built the case studies above across telehealth, revenue cycle, readmissions, oncology, capacity planning and public health, and published the work to GitHub.</p>
+            </div>
+          </li>
+          <li class="tl">
+            <span class="tl-when">2026 – present</span>
+            <div class="tl-body">
+              <p class="tl-role">Technical Advisor <span class="tl-org">· Miryam Maternity Inc. · Remote</span></p>
+              <p>Device system architecture and master technical specification for a maternal-health wearable; advice on blood pressure accuracy, SaMD regulatory positioning and AI training data.</p>
+            </div>
+          </li>
+          <li class="tl">
+            <span class="tl-when">Sep 2024 – present</span>
+            <div class="tl-body">
+              <p class="tl-role">Clinical Conduct Officer <span class="tl-org">· Celerion Inc. · Tempe, AZ</span></p>
+              <ul>
+                <li>Monitor 50+ participants per Phase I clinical trial, keeping to protocol under GCP and IRB standards.</li>
+                <li>Collect and process 100+ biological samples (blood, urine) while maintaining specimen integrity.</li>
+                <li>Enter and manage participant data in clinical databases with a 0% error rate.</li>
+                <li>Support trial documentation and regulatory submissions, contributing to 100% GCP and IRB compliance.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl">
+            <span class="tl-when">Jan 2024 – Aug 2024</span>
+            <div class="tl-body">
+              <p class="tl-role">Biomedical Laboratory Intern <span class="tl-org">· Fastest Labs of Glendale · Glendale, AZ</span></p>
+              <ul>
+                <li>Led quality control initiatives that reduced errors 15% while meeting regulatory standards.</li>
+                <li>Used Six Sigma to optimise drug, alcohol and DNA testing workflows, raising efficiency 15% and accuracy 10%.</li>
+                <li>Maintained and troubleshot laboratory equipment, reducing downtime 20%.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl">
+            <span class="tl-when">Oct 2021 – Jul 2022</span>
+            <div class="tl-body">
+              <p class="tl-role">Biomedical Engineering Intern <span class="tl-org">· Universal Hospitals Group · Accra, Ghana</span></p>
+              <ul>
+                <li>Performed preventive maintenance on 10 medical devices a month, extending equipment lifespan 10%.</li>
+                <li>Ran user acceptance testing and risk assessments for medical device rollouts.</li>
+                <li>Drafted engineering reports and tender documents, improving project turnaround 15%.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="timeline-group">
+        <h3>Education</h3>
+        <ol class="timeline">
+          <li class="tl">
+            <span class="tl-when">Dec 2023</span>
+            <div class="tl-body">
+              <p class="tl-role">MS, Biomedical Engineering <span class="tl-org">· Georgia Institute of Technology · Atlanta, GA</span></p>
+            </div>
+          </li>
+          <li class="tl">
+            <span class="tl-when">Oct 2021</span>
+            <div class="tl-body">
+              <p class="tl-role">BSc, Biomedical Engineering <span class="tl-org">· University of Ghana · Accra</span></p>
+              <p>Class President, and STEM instructor at MakersplaceGH.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="toolkit" aria-labelledby="kit-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Skills</p>
+        <h2 id="kit-title">Toolkit</h2>
+      </header>
+      <div class="kit">
+        <div class="kit-group">
+          <h3>Analysis &amp; BI</h3>
+          <ul><li>SQL (PostgreSQL)</li><li>Power BI &amp; DAX</li><li>Tableau</li><li>Excel &amp; Power Query</li><li>Python (pandas)</li><li>SAS</li></ul>
+        </div>
+        <div class="kit-group">
+          <h3>Data practice</h3>
+          <ul><li>Star-schema modelling</li><li>Data cleaning &amp; validation</li><li>KPI design</li><li>Root cause &amp; trend analysis</li><li>Cohort comparison</li><li>Statistical analysis</li></ul>
+        </div>
+        <div class="kit-group">
+          <h3>Clinical research &amp; quality</h3>
+          <ul><li>GCP / ICH E6</li><li>IRB compliance</li><li>Phase I trial conduct</li><li>Specimen handling</li><li>Phlebotomy &amp; EKG</li><li>Six Sigma</li><li>Risk assessment</li></ul>
+        </div>
+        <div class="kit-group">
+          <h3>Engineering</h3>
+          <ul><li>MATLAB</li><li>COMSOL</li><li>Arduino</li><li>Embedded systems</li><li>Medical device maintenance</li><li>User acceptance testing</li></ul>
+        </div>
+        <div class="kit-group">
+          <h3>Communication</h3>
+          <ul><li>Insight decks</li><li>Technical specifications</li><li>Dashboards for non-technical teams</li><li>Figma prototypes</li><li>HTML, CSS &amp; JavaScript</li></ul>
+        </div>
+        <div class="kit-group">
+          <h3>Workflow</h3>
+          <ul><li>Git &amp; GitHub</li><li>VS Code</li><li>Jupyter</li><li>pgAdmin</li></ul>
+        </div>
+      </div>
+
+      <div class="creds">
+        <div>
+          <p class="eyebrow">Certifications</p>
+          <ul>
+            <li>Project Consultant (Health Data Analyst), 10Alytics Health Tech Analytics, 2026</li>
+            <li>Good Clinical Practice for Clinical Trials with Investigational Drugs and Biologics, CITI Program</li>
+            <li>Clinical Research: An Introduction, CITI Program</li>
+            <li>SAS Programming Essentials, SAS Institute</li>
+            <li>Python programming, Georgia Tech (Coursera)</li>
+            <li>MATLAB Onramp, MathWorks</li>
+            <li>Project Management for Healthcare, University of Minnesota</li>
+            <li>Basic Life Support (BLS)</li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Memberships</p>
+          <ul>
+            <li>Biomedical Engineering Society (BMES)</li>
+            <li>Society of Women Engineers (SWE)</li>
+            <li>National Society of Black Engineers (NSBE)</li>
+            <li>Association for the Advancement of Medical Instrumentation (AAMI)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-copy">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Let's work together</h2>
+        <p>I'm open to healthcare data analyst, clinical data and health-tech roles, and to collaborations in maternal and neonatal health. Email is the quickest way to reach me.</p>
+      </div>
+      <dl class="reach">
+        <div><dt>Email</dt><dd id="email">audreytet@gmail.com</dd><button type="button" class="copy-btn" id="copy-email">Copy</button></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/audreytetteh" target="_blank" rel="noopener">in/audreytetteh</a></dd><span></span></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/audreytet" target="_blank" rel="noopener">audreytet</a></dd><span></span></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Case studies from the 10Alytics Health Tech Analytics program use synthetic or public data (WHO, World Bank). Client names refer to the case briefs, not to work done for those organisations. Analysis, dashboards and write-ups are my own, except the HCA claims project, which was a team effort.</p>
+    <p>© 2026 Audrey Tetteh</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Project filter
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-tools]'));
+  var cards = items.filter(function (el) { return el.classList.contains('card'); });
+  var count = document.getElementById('filter-count');
+  var moreHead = document.getElementById('more-head');
+  var labels = { all: 'All', sql: 'SQL', powerbi: 'Power BI', tableau: 'Tableau', excel: 'Excel', python: 'Python & web' };
+
+  function apply(f) {
+    var shown = 0;
+    items.forEach(function (el) {
+      var show = f === 'all' || el.getAttribute('data-tools').split(' ').indexOf(f) !== -1;
+      el.hidden = !show;
+      if (show) shown++;
+    });
+    moreHead.hidden = !cards.some(function (el) { return !el.hidden; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === f)); });
+    count.textContent = f === 'all'
+      ? 'Showing all ' + shown + ' projects'
+      : shown + ' project' + (shown === 1 ? '' : 's') + ' using ' + labels[f];
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); });
+  });
+  apply('all');
+
+  // Copy email
+  var copyBtn = document.getElementById('copy-email');
+  var emailEl = document.getElementById('email');
+  copyBtn.addEventListener('click', function () {
+    var text = emailEl.textContent.trim();
+    var reset = function () { setTimeout(function () { copyBtn.textContent = 'Copy'; }, 2200); };
+    var select = function () {
+      var r = document.createRange();
+      r.selectNodeContents(emailEl);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      copyBtn.textContent = 'Selected';
+      reset();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { copyBtn.textContent = 'Copied'; reset(); }, select);
+    } else {
+      select();
+    }
+  });
+
+  // ECG trace, drawn to the paper's scale: 25 mm/s and 10 mm/mV, with 1 mm = 8 px
+  var canvas = document.getElementById('ecg');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var PX_PER_S = 200;
+  var PX_PER_MV = 80;
+  var PERIOD = 60 / 70;
+  var BASELINE = 120;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var W = 0, H = 0, dpr = 1, colors = {}, head = 0, last = 0, running = false, visible = true;
+
+  function g(t, mu, a, w) { return a * Math.exp(-((t - mu) * (t - mu)) / (2 * w * w)); }
+  function mv(t) {
+    var p = ((t % PERIOD) + PERIOD) % PERIOD;
+    return g(p, 0.16, 0.12, 0.025) + g(p, 0.30, -0.10, 0.008) + g(p, 0.33, 1.15, 0.011) +
+           g(p, 0.36, -0.25, 0.010) + g(p, 0.56, 0.30, 0.040) + 0.015 * Math.sin(2 * Math.PI * 0.25 * t);
+  }
+  function y(x) { return BASELINE - mv(x / PX_PER_S) * PX_PER_MV; }
+
+  function readColors() {
+    var cs = getComputedStyle(document.documentElement);
+    colors.trace = cs.getPropertyValue('--trace').trim() || '#17212B';
+    colors.accent = cs.getPropertyValue('--accent').trim() || '#B0233D';
+    colors.surface = cs.getPropertyValue('--surface').trim() || '#FFFFFF';
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function stroke(x0, x1) {
+    if (x1 <= x0) return;
+    ctx.beginPath();
+    ctx.moveTo(x0, y(x0));
+    for (var x = x0 + 1; x <= x1; x++) ctx.lineTo(x, y(x));
+    ctx.stroke();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 1.75;
+    ctx.strokeStyle = colors.trace;
+    var animated = running && !reduce.matches;
+    if (!animated) { stroke(0, W); return; }
+    var gap = 28;
+    stroke(0, Math.floor(head));
+    stroke(Math.ceil(head + gap), W);
+    ctx.fillStyle = colors.accent;
+    ctx.beginPath();
+    ctx.arc(head, y(head), 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  function frame(ts) {
+    if (!running) return;
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, 0.05);
+    last = ts;
+    head += dt * PX_PER_S;
+    if (head > W) head = 0;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running || reduce.matches || !visible) return;
+    running = true;
+    last = 0;
+    requestAnimationFrame(frame);
+  }
+  function stop() { running = false; draw(); }
+
+  readColors();
+  size();
+  draw();
+  start();
+
+  window.addEventListener('resize', function () { size(); draw(); });
+  var onScheme = function () { readColors(); draw(); };
+  var scheme = window.matchMedia('(prefers-color-scheme: dark)');
+  if (scheme.addEventListener) scheme.addEventListener('change', onScheme);
+  if (reduce.addEventListener) reduce.addEventListener('change', function () { reduce.matches ? stop() : start(); });
+  new MutationObserver(onScheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      visible ? start() : stop();
+    }).observe(canvas);
+  }
+})();
+</script>
+</body>
+</html>
