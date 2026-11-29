@@ -637,7 +637,7 @@ figcaption { font-family: var(--font-mono); font-size: var(--step-xs); color: va
             </ul>
             <p class="action"><span>Recommendation</span>Automate real-time eligibility and prior-authorization checks, work the aged backlog by value and age, and escalate with the two worst payers. Target: denial rate under 10%.</p>
             <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span></div>
-            <p class="links"><span class="muted">Deck and dashboard available on request</span></p>
+            <p class="links"><a href="https://github.com/audreytet/hca-claims-denial-analysis" target="_blank" rel="noopener">GitHub repo ↗</a></p>
           </div>
           <figure class="case-fig">
             <div class="frame"><img src="assets/hca-claims-denials-dashboard.png" alt="Power BI claim denials dashboard with KPI cards, a Pareto chart of denial reasons, denied value by reason and outcome, open denied value by age, denial rate by department, monthly denial rate against a 10% target, and recovery speed by payer." loading="lazy"></div>
@@ -657,7 +657,7 @@ figcaption { font-family: var(--font-mono); font-size: var(--step-xs); color: va
             </ul>
             <p class="action"><span>Recommendation</span>Move the first follow-up into the first week after discharge and close the loop on no-shows, before targeting any single diagnosis or department.</p>
             <div class="tags"><span>PostgreSQL</span><span>CTEs</span><span>Window functions</span><span>Data validation</span></div>
-            <p class="links"><span class="muted">SQL scripts and report available on request</span></p>
+            <p class="links"><a href="https://github.com/audreytet/readmission-sql-analysis" target="_blank" rel="noopener">GitHub repo ↗</a></p>
           </div>
           <figure class="case-fig">
             <div class="frame"><img src="assets/readmission-followup-timing.png" alt="Line chart of cumulative unplanned readmissions against completed follow-up visits by days after discharge. By day 7, 22% of readmissions have happened but only 12% of visits are done; by day 14, 45% versus 28%." loading="lazy"></div>
@@ -674,7 +674,7 @@ figcaption { font-family: var(--font-mono); font-size: var(--step-xs); color: va
           <p class="meta"><span>Dermalife Oncology &amp; Research Institute</span><span>1,088 patients</span></p>
           <div class="stat"><span class="stat-num">82%</span><span class="stat-cap">malignancy rate when patients both smoke and drink, over three times the rate for neither</span></div>
           <p>SQL across demographic, lesion, environmental and lifestyle risk. Lesion size triages well (melanoma averages 14.1 mm), and malignant cases peak at ages 50 to 59. I flagged the sanitation signal as likely confounded by age before anyone acts on it.</p>
-          <p class="links"><span class="muted">Queries and deck available on request</span></p>
+          <p class="links"><a href="https://github.com/audreytet/skin-cancer-sql-analysis" target="_blank" rel="noopener">GitHub repo ↗</a></p>
         </article>
 
         <article class="card" data-tools="dashboard">
@@ -683,7 +683,7 @@ figcaption { font-family: var(--font-mono); font-size: var(--step-xs); color: va
           <p class="meta"><span>Horizon Health Network</span><span>37 hospitals</span><span>199,989 admissions</span></p>
           <div class="stat"><span class="stat-num">46.7%</span><span class="stat-cap">of ward-days met the safe staffing ratio, while staffed beds ran 86.3% full</span></div>
           <p>Two linked dashboards on admissions, bed inventory and staffing across 222 wards from 2024 to 2025. Nurses show the largest planned-versus-actual gap, and weekend staffing coverage drops to about 81%.</p>
-          <p class="links"><span class="muted">Dashboard available on request</span></p>
+          <p class="links"><a href="https://github.com/audreytet/horizon-bed-demand-dashboard" target="_blank" rel="noopener">GitHub repo ↗</a></p>
         </article>
 
         <article class="card" data-tools="powerbi">
@@ -724,11 +724,11 @@ figcaption { font-family: var(--font-mono); font-size: var(--step-xs); color: va
 
         <article class="card" data-tools="tableau">
           <div class="tags"><span>Tableau</span><span>Data modelling</span></div>
-          <h4>Cost and utilization data model</h4>
-          <p class="meta"><span>CareLink Health Alliance</span><span>5 linked tables</span></p>
-          <div class="stat"><span class="stat-num">8</span><span class="stat-cap">KPI measures for encounter cost, payer coverage and out-of-pocket spend</span></div>
-          <p>A Tableau build guide covering the data model, every calculated field, a three-page dashboard and a validation checklist. Using relationships instead of joins stops the many-row procedures table from double-counting encounter costs.</p>
-          <p class="links"><span class="muted">Build guide available on request</span></p>
+          <h4>Cost and utilization analytics</h4>
+          <p class="meta"><span>CareLink Health Alliance</span><span>27,891 encounters</span></p>
+          <div class="stat"><span class="stat-num">30.6%</span><span class="stat-cap">of claim cost is covered by payers; patients carry the other 69.4%</span></div>
+          <p>A Tableau workbook of 18 worksheets on five linked tables, with measures for cost per encounter, payer coverage and out-of-pocket spend. Using relationships instead of joins stops the many-row procedures table from double-counting encounter costs.</p>
+          <p class="links"><a href="https://github.com/audreytet/carelink-cost-analytics" target="_blank" rel="noopener">GitHub repo ↗</a></p>
         </article>
 
         <article class="card" data-tools="powerbi">
