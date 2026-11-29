@@ -10,7 +10,7 @@ Biomedical engineer and healthcare data analyst. The site collects my healthcare
 - [Healthcare claims denials and revenue recovery](https://github.com/audreytet/hca-claims-denial-analysis) (Excel, Power BI, team project)
 - [30-day hospital readmissions](https://github.com/audreytet/readmission-sql-analysis) (PostgreSQL)
 - [Skin cancer risk intelligence](https://github.com/audreytet/skin-cancer-sql-analysis) (PostgreSQL)
-- [Bed demand and staffing alignment](https://github.com/audreytet/horizon-bed-demand-dashboard) (dashboards)
+- [Bed demand and staffing alignment](https://github.com/audreytet/horizon-bed-demand-dashboard) (Power BI)
 - [CareLink cost and utilization analytics](https://github.com/audreytet/carelink-cost-analytics) (Tableau)
 - [Global HIV trends and treatment effectiveness](https://github.com/audreytet/Hivproject) (Power BI)
 - [PrimeHealth ER dashboard](https://github.com/audreytet/primehealth-er-dashboard) (Excel, web)
